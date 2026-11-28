@@ -1,0 +1,437 @@
+{
+ "source": "Sentinel-2 L2A, AWS Earth Search",
+ "primary_date": "2025-01-29",
+ "dates": [
+  "2025-01-29",
+  "2025-01-19"
+ ],
+ "scenes": [
+  {
+   "date": "2025-01-29",
+   "items": [
+    {
+     "id": "S2B_10UEU_20250129_0_L2A",
+     "cloud_cover": 25.99
+    },
+    {
+     "id": "S2B_10UFU_20250129_0_L2A",
+     "cloud_cover": 0.02
+    },
+    {
+     "id": "S2B_10UEV_20250129_0_L2A",
+     "cloud_cover": 3.22
+    },
+    {
+     "id": "S2B_10UFV_20250129_0_L2A",
+     "cloud_cover": 0.68
+    }
+   ]
+  },
+  {
+   "date": "2025-01-19",
+   "items": [
+    {
+     "id": "S2B_10UEU_20250119_0_L2A",
+     "cloud_cover": 2.32
+    },
+    {
+     "id": "S2B_10UFU_20250119_0_L2A",
+     "cloud_cover": 3.84
+    },
+    {
+     "id": "S2B_10UEV_20250119_0_L2A",
+     "cloud_cover": 0.67
+    },
+    {
+     "id": "S2B_10UFV_20250119_0_L2A",
+     "cloud_cover": 48.53
+    }
+   ]
+  }
+ ],
+ "bounds": [
+  -122.05,
+  48.65,
+  -121.5,
+  48.93
+ ],
+ "clear_fraction": 0.999998372041259,
+ "tile": 256,
+ "counts": {
+  "winter": 5646,
+  "snow": 1502
+ },
+ "kind": "winter true colour",
+ "zoom": [
+  8,
+  14
+ ],
+ "format": "jpg",
+ "label": "Winter photo: 2025-01-29",
+ "areas": [
+  {
+   "id": "baker",
+   "bounds": [
+    -122.05,
+    48.65,
+    -121.5,
+    48.93
+   ],
+   "primary_date": "2025-01-29",
+   "dates": [
+    "2025-01-29",
+    "2025-01-19"
+   ],
+   "scenes": [
+    {
+     "date": "2025-01-29",
+     "items": [
+      {
+       "id": "S2B_10UEU_20250129_0_L2A",
+       "cloud_cover": 25.99
+      },
+      {
+       "id": "S2B_10UFU_20250129_0_L2A",
+       "cloud_cover": 0.02
+      },
+      {
+       "id": "S2B_10UEV_20250129_0_L2A",
+       "cloud_cover": 3.22
+      },
+      {
+       "id": "S2B_10UFV_20250129_0_L2A",
+       "cloud_cover": 0.68
+      }
+     ]
+    },
+    {
+     "date": "2025-01-19",
+     "items": [
+      {
+       "id": "S2B_10UEU_20250119_0_L2A",
+       "cloud_cover": 2.32
+      },
+      {
+       "id": "S2B_10UFU_20250119_0_L2A",
+       "cloud_cover": 3.84
+      },
+      {
+       "id": "S2B_10UEV_20250119_0_L2A",
+       "cloud_cover": 0.67
+      },
+      {
+       "id": "S2B_10UFV_20250119_0_L2A",
+       "cloud_cover": 48.53
+      }
+     ]
+    }
+   ],
+   "clear_fraction": 0.999998372041259,
+   "zoom": [
+    8,
+    14
+   ],
+   "label": "Winter photo: 2025-01-29"
+  },
+  {
+   "id": "stevens",
+   "bounds": [
+    -121.27,
+    47.64,
+    -120.92,
+    47.86
+   ],
+   "primary_date": "2025-03-14",
+   "dates": [
+    "2025-03-14"
+   ],
+   "scenes": [
+    {
+     "date": "2025-03-14",
+     "items": [
+      {
+       "id": "S2A_10TFT_20250314_0_L2A",
+       "cloud_cover": 68.05
+      },
+      {
+       "id": "S2A_10UFU_20250314_0_L2A",
+       "cloud_cover": 51.01
+      }
+     ]
+    }
+   ],
+   "clear_fraction": 0.9833406178073895,
+   "zoom": [
+    8,
+    14
+   ],
+   "label": "Winter photo: 2025-03-14",
+   "counts": {
+    "winter": 2125,
+    "snow": 571
+   }
+  },
+  {
+   "id": "snoqualmie",
+   "bounds": [
+    -121.56,
+    47.32,
+    -121.27,
+    47.52
+   ],
+   "primary_date": "2024-03-07",
+   "dates": [
+    "2024-03-07"
+   ],
+   "scenes": [
+    {
+     "date": "2024-03-07",
+     "items": [
+      {
+       "id": "S2A_10TET_20240307_0_L2A",
+       "cloud_cover": 23.54
+      },
+      {
+       "id": "S2A_10TFT_20240307_0_L2A",
+       "cloud_cover": 0.51
+      }
+     ]
+    }
+   ],
+   "clear_fraction": 0.9984223758312855,
+   "zoom": [
+    8,
+    14
+   ],
+   "label": "Winter photo: 2024-03-07",
+   "counts": {
+    "winter": 1736,
+    "snow": 483
+   }
+  },
+  {
+   "id": "crystal",
+   "bounds": [
+    -121.64,
+    46.82,
+    -121.35,
+    47.03
+   ],
+   "primary_date": "2024-03-07",
+   "dates": [
+    "2024-03-07"
+   ],
+   "scenes": [
+    {
+     "date": "2024-03-07",
+     "items": [
+      {
+       "id": "S2A_10TES_20240307_0_L2A",
+       "cloud_cover": 12.7
+      },
+      {
+       "id": "S2A_10TFS_20240307_0_L2A",
+       "cloud_cover": 0.92
+      },
+      {
+       "id": "S2A_10TET_20240307_0_L2A",
+       "cloud_cover": 23.54
+      },
+      {
+       "id": "S2A_10TFT_20240307_0_L2A",
+       "cloud_cover": 0.51
+      }
+     ]
+    }
+   ],
+   "clear_fraction": 0.9966124044789052,
+   "zoom": [
+    8,
+    14
+   ],
+   "label": "Winter photo: 2024-03-07",
+   "counts": {
+    "winter": 1743,
+    "snow": 486
+   }
+  },
+  {
+   "id": "whitepass",
+   "bounds": [
+    -121.55,
+    46.52,
+    -121.25,
+    46.73
+   ],
+   "primary_date": "2024-03-07",
+   "dates": [
+    "2024-03-07"
+   ],
+   "scenes": [
+    {
+     "date": "2024-03-07",
+     "items": [
+      {
+       "id": "S2A_10TES_20240307_0_L2A",
+       "cloud_cover": 12.7
+      },
+      {
+       "id": "S2A_10TFS_20240307_0_L2A",
+       "cloud_cover": 0.92
+      }
+     ]
+    }
+   ],
+   "clear_fraction": 0.9990352362198727,
+   "zoom": [
+    8,
+    14
+   ],
+   "label": "Winter photo: 2024-03-07",
+   "counts": {
+    "winter": 1774,
+    "snow": 478
+   }
+  },
+  {
+   "id": "mission",
+   "bounds": [
+    -120.56,
+    47.19,
+    -120.3,
+    47.36
+   ],
+   "primary_date": "2024-02-16",
+   "dates": [
+    "2024-02-16"
+   ],
+   "scenes": [
+    {
+     "date": "2024-02-16",
+     "items": [
+      {
+       "id": "S2A_10TFT_20240216_0_L2A",
+       "cloud_cover": 5.16
+      },
+      {
+       "id": "S2A_10TGT_20240216_0_L2A",
+       "cloud_cover": 2.68
+      }
+     ]
+    }
+   ],
+   "clear_fraction": 0.9867764866161515,
+   "zoom": [
+    8,
+    14
+   ],
+   "label": "Winter photo: 2024-02-16",
+   "counts": {
+    "winter": 1352,
+    "snow": 360
+   }
+  },
+  {
+   "id": "fortynine",
+   "bounds": [
+    -117.69,
+    48.22,
+    -117.44,
+    48.37
+   ],
+   "primary_date": "2025-02-07",
+   "dates": [
+    "2025-02-07"
+   ],
+   "scenes": [
+    {
+     "date": "2025-02-07",
+     "items": [
+      {
+       "id": "S2C_11UMP_20250207_0_L2A",
+       "cloud_cover": 2.12
+      }
+     ]
+    }
+   ],
+   "clear_fraction": 0.989686530914073,
+   "zoom": [
+    8,
+    14
+   ],
+   "label": "Winter photo: 2025-02-07",
+   "counts": {
+    "winter": 1271,
+    "snow": 363
+   }
+  },
+  {
+   "id": "spokane",
+   "bounds": [
+    -117.23,
+    47.85,
+    -117.0,
+    47.99
+   ],
+   "primary_date": "2025-02-07",
+   "dates": [
+    "2025-02-07",
+    "2025-01-28"
+   ],
+   "scenes": [
+    {
+     "date": "2025-02-07",
+     "items": [
+      {
+       "id": "S2C_11TMN_20250207_0_L2A",
+       "cloud_cover": 48.84
+      },
+      {
+       "id": "S2C_11TNN_20250207_0_L2A",
+       "cloud_cover": 78.15
+      },
+      {
+       "id": "S2C_11UMP_20250207_0_L2A",
+       "cloud_cover": 2.12
+      },
+      {
+       "id": "S2C_11UNP_20250207_0_L2A",
+       "cloud_cover": 26.43
+      }
+     ]
+    },
+    {
+     "date": "2025-01-28",
+     "items": [
+      {
+       "id": "S2C_11TMN_20250128_0_L2A",
+       "cloud_cover": 19.2
+      },
+      {
+       "id": "S2C_11TNN_20250128_0_L2A",
+       "cloud_cover": 30.19
+      },
+      {
+       "id": "S2C_11UMP_20250128_0_L2A",
+       "cloud_cover": 4.69
+      },
+      {
+       "id": "S2C_11UNP_20250128_0_L2A",
+       "cloud_cover": 9.03
+      }
+     ]
+    }
+   ],
+   "clear_fraction": 0.9998241316100354,
+   "zoom": [
+    8,
+    14
+   ],
+   "label": "Winter photo: 2025-02-07",
+   "counts": {
+    "winter": 1086,
+    "snow": 317
+   }
+  }
+ ]
+}
