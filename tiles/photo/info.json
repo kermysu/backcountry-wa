@@ -1,0 +1,345 @@
+{
+  "source": "USDA NAIP 2023 via Microsoft Planetary Computer STAC (collection naip), COG assets read by range request",
+  "stac": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+  "cog_example": "https://naipeuwest.blob.core.windows.net/naip/v002/wa/2023/wa_060cm_2023/48121/m_4812120_sw_10_060_20230921_20240209.tif",
+  "acquisition": [
+    "2023-09-14",
+    "2023-09-15",
+    "2023-09-21"
+  ],
+  "year": 2023,
+  "resolution_m": 0.6,
+  "bands": "R,G,B,NIR (tiles hold RGB only; NIR is in the source COGs)",
+  "license": "Public domain (USDA Farm Service Agency NAIP imagery, free to use)",
+  "credit": "Imagery: USDA Farm Service Agency, NAIP 2023",
+  "tile_scheme": "XYZ web-mercator 256 px JPEG q85, {z}/{x}/{y}.jpg",
+  "bounds_zone": [
+    -122.05,
+    48.65,
+    -121.5,
+    48.93
+  ],
+  "bounds_core": [
+    -121.76,
+    48.82,
+    -121.6,
+    48.88
+  ],
+  "zooms_full_zone": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+  ],
+  "zooms_core_only": [
+    18
+  ],
+  "max_zoom": 18,
+  "quads": 50,
+  "areas": [
+    {
+      "id": "baker",
+      "zone": [
+        -122.05,
+        48.65,
+        -121.5,
+        48.93
+      ],
+      "core": [
+        -121.76,
+        48.82,
+        -121.6,
+        48.88
+      ],
+      "zooms_zone": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "zooms_core": [
+        18
+      ],
+      "year": 2023,
+      "acquisition": [
+        "2023-09-14",
+        "2023-09-15",
+        "2023-09-21"
+      ],
+      "quads": 50
+    },
+    {
+      "id": "whitepass",
+      "zone": [
+        -121.55,
+        46.52,
+        -121.25,
+        46.73
+      ],
+      "core": [
+        -121.47,
+        46.57,
+        -121.32,
+        46.68
+      ],
+      "zooms_zone": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "zooms_core": [
+        18
+      ],
+      "year": 2023,
+      "years": [
+        2023
+      ],
+      "acquisition": [
+        "2023-07-03",
+        "2023-07-06",
+        "2023-07-18",
+        "2023-08-02",
+        "2023-08-15"
+      ],
+      "quads": 24,
+      "source": "USDA NAIP via Microsoft Planetary Computer; per quad the newest flight made Jun-Sep (snow-free)"
+    },
+    {
+      "id": "snoqualmie",
+      "zone": [
+        -121.56,
+        47.32,
+        -121.27,
+        47.52
+      ],
+      "core": [
+        -121.48,
+        47.36,
+        -121.34,
+        47.48
+      ],
+      "zooms_zone": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "zooms_core": [
+        18
+      ],
+      "year": 2023,
+      "years": [
+        2017,
+        2019,
+        2023
+      ],
+      "acquisition": [
+        "2017-08-21",
+        "2019-08-06",
+        "2023-07-18",
+        "2023-08-02"
+      ],
+      "quads": 24,
+      "source": "USDA NAIP via Microsoft Planetary Computer; per quad the newest flight made Jun-Sep (snow-free)"
+    },
+    {
+      "id": "stevens",
+      "zone": [
+        -121.27,
+        47.64,
+        -120.92,
+        47.86
+      ],
+      "core": [
+        -121.17,
+        47.69,
+        -121.01,
+        47.81
+      ],
+      "zooms_zone": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "zooms_core": [
+        18
+      ],
+      "year": 2023,
+      "years": [
+        2019,
+        2021,
+        2023
+      ],
+      "acquisition": [
+        "2019-08-06",
+        "2021-07-23",
+        "2023-08-02",
+        "2023-08-15",
+        "2023-08-16"
+      ],
+      "quads": 28,
+      "source": "USDA NAIP via Microsoft Planetary Computer; per quad the newest flight made Jun-Sep (snow-free)"
+    },
+    {
+      "id": "mission",
+      "zone": [
+        -120.56,
+        47.19,
+        -120.3,
+        47.36
+      ],
+      "core": [
+        -120.49,
+        47.235,
+        -120.36,
+        47.32
+      ],
+      "zooms_zone": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "zooms_core": [
+        18
+      ],
+      "year": 2023,
+      "years": [
+        2017,
+        2023
+      ],
+      "acquisition": [
+        "2017-07-19",
+        "2023-07-11",
+        "2023-07-15",
+        "2023-07-18"
+      ],
+      "quads": 24,
+      "source": "USDA NAIP via Microsoft Planetary Computer; per quad the newest flight made Jun-Sep (snow-free)"
+    },
+    {
+      "id": "fortynine",
+      "zone": [
+        -117.69,
+        48.22,
+        -117.44,
+        48.37
+      ],
+      "core": [
+        -117.62,
+        48.26,
+        -117.5,
+        48.33
+      ],
+      "zooms_zone": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "zooms_core": [
+        18
+      ],
+      "year": 2023,
+      "years": [
+        2023
+      ],
+      "acquisition": [
+        "2023-07-01",
+        "2023-07-02"
+      ],
+      "quads": 18,
+      "source": "USDA NAIP via Microsoft Planetary Computer; per quad the newest flight made Jun-Sep (snow-free)"
+    },
+    {
+      "id": "spokane",
+      "zone": [
+        -117.23,
+        47.85,
+        -117.0,
+        47.99
+      ],
+      "core": [
+        -117.16,
+        47.89,
+        -117.06,
+        47.95
+      ],
+      "zooms_zone": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "zooms_core": [
+        18
+      ],
+      "year": 2025,
+      "years": [
+        2023,
+        2025
+      ],
+      "acquisition": [
+        "2023-07-01",
+        "2025-07-26"
+      ],
+      "quads": 15,
+      "source": "USDA NAIP via Microsoft Planetary Computer; per quad the newest flight made Jun-Sep (snow-free)"
+    },
+    {
+      "id": "crystal",
+      "zone": [
+        -121.64,
+        46.82,
+        -121.35,
+        47.03
+      ],
+      "core": [
+        -121.56,
+        46.86,
+        -121.43,
+        46.98
+      ],
+      "zooms_zone": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "zooms_core": [
+        18
+      ],
+      "year": 2023,
+      "years": [
+        2023
+      ],
+      "acquisition": [
+        "2023-07-18",
+        "2023-08-02",
+        "2023-08-15"
+      ],
+      "quads": 24,
+      "source": "USDA NAIP via Microsoft Planetary Computer; per quad the newest flight made Jun-Sep (snow-free)"
+    }
+  ]
+}
