@@ -1,0 +1,333 @@
+{
+ "tool": "tools/export_public_tiles.py",
+ "version": 1,
+ "made": "2026-11-27T19:48:58",
+ "profile": "github-v1",
+ "steps": [
+  "base"
+ ],
+ "dem": {
+  "count": 0,
+  "by_area": {},
+  "aws_tiles_needed": 0,
+  "tiles": []
+ },
+ "photo": {
+  "count": 48,
+  "by_area": {
+   "snoqualmie": {
+    "incomplete": 10
+   },
+   "stevens": {
+    "incomplete": 4
+   },
+   "mission": {
+    "incomplete": 5
+   },
+   "fortynine": {
+    "incomplete": 6
+   },
+   "spokane": {
+    "incomplete": 19
+   },
+   "crystal": {
+    "incomplete": 4
+   }
+  },
+  "tiles": [
+   [
+    12,
+    668,
+    1432,
+    "incomplete"
+   ],
+   [
+    12,
+    668,
+    1433,
+    "incomplete"
+   ],
+   [
+    12,
+    668,
+    1434,
+    "incomplete"
+   ],
+   [
+    12,
+    668,
+    1435,
+    "incomplete"
+   ],
+   [
+    12,
+    672,
+    1426,
+    "incomplete"
+   ],
+   [
+    12,
+    672,
+    1427,
+    "incomplete"
+   ],
+   [
+    12,
+    672,
+    1428,
+    "incomplete"
+   ],
+   [
+    12,
+    672,
+    1429,
+    "incomplete"
+   ],
+   [
+    12,
+    676,
+    1434,
+    "incomplete"
+   ],
+   [
+    12,
+    677,
+    1434,
+    "incomplete"
+   ],
+   [
+    12,
+    678,
+    1434,
+    "incomplete"
+   ],
+   [
+    12,
+    679,
+    1434,
+    "incomplete"
+   ],
+   [
+    12,
+    679,
+    1435,
+    "incomplete"
+   ],
+   [
+    12,
+    708,
+    1417,
+    "incomplete"
+   ],
+   [
+    12,
+    708,
+    1418,
+    "incomplete"
+   ],
+   [
+    12,
+    708,
+    1419,
+    "incomplete"
+   ],
+   [
+    12,
+    709,
+    1417,
+    "incomplete"
+   ],
+   [
+    12,
+    710,
+    1417,
+    "incomplete"
+   ],
+   [
+    12,
+    711,
+    1417,
+    "incomplete"
+   ],
+   [
+    12,
+    716,
+    1423,
+    "incomplete"
+   ],
+   [
+    13,
+    1328,
+    2887,
+    "incomplete"
+   ],
+   [
+    13,
+    1329,
+    2887,
+    "incomplete"
+   ],
+   [
+    13,
+    1330,
+    2887,
+    "incomplete"
+   ],
+   [
+    13,
+    1331,
+    2887,
+    "incomplete"
+   ],
+   [
+    13,
+    1336,
+    2863,
+    "incomplete"
+   ],
+   [
+    13,
+    1336,
+    2868,
+    "incomplete"
+   ],
+   [
+    13,
+    1336,
+    2869,
+    "incomplete"
+   ],
+   [
+    13,
+    1336,
+    2870,
+    "incomplete"
+   ],
+   [
+    13,
+    1428,
+    2847,
+    "incomplete"
+   ],
+   [
+    13,
+    1429,
+    2847,
+    "incomplete"
+   ],
+   [
+    13,
+    1430,
+    2847,
+    "incomplete"
+   ],
+   [
+    13,
+    1431,
+    2847,
+    "incomplete"
+   ],
+   [
+    13,
+    1432,
+    2847,
+    "incomplete"
+   ],
+   [
+    13,
+    1433,
+    2847,
+    "incomplete"
+   ],
+   [
+    14,
+    2659,
+    5741,
+    "incomplete"
+   ],
+   [
+    14,
+    2672,
+    5741,
+    "incomplete"
+   ],
+   [
+    14,
+    2856,
+    5695,
+    "incomplete"
+   ],
+   [
+    14,
+    2857,
+    5695,
+    "incomplete"
+   ],
+   [
+    14,
+    2858,
+    5695,
+    "incomplete"
+   ],
+   [
+    14,
+    2859,
+    5695,
+    "incomplete"
+   ],
+   [
+    14,
+    2860,
+    5695,
+    "incomplete"
+   ],
+   [
+    14,
+    2861,
+    5695,
+    "incomplete"
+   ],
+   [
+    14,
+    2862,
+    5695,
+    "incomplete"
+   ],
+   [
+    14,
+    2863,
+    5695,
+    "incomplete"
+   ],
+   [
+    14,
+    2864,
+    5695,
+    "incomplete"
+   ],
+   [
+    14,
+    2865,
+    5695,
+    "incomplete"
+   ],
+   [
+    14,
+    2866,
+    5695,
+    "incomplete"
+   ],
+   [
+    14,
+    2867,
+    5695,
+    "incomplete"
+   ]
+  ],
+  "note": "Missing photo tiles are listed, never fetched. incomplete = a NAIP 2023 tile with a black no-picture edge whose 2017 stand-in is not in the cache."
+ },
+ "photo_stand_in_2017": {
+  "count": 0,
+  "by_area": {}
+ }
+}

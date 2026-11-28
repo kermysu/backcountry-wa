@@ -1,0 +1,1284 @@
+{
+ "tool": "tools/export_public_tiles.py",
+ "version": 1,
+ "run": "20261127-194740",
+ "made": "2026-11-27T19:48:58",
+ "profile": "github-v1",
+ "out_folder": "tiles-v1-b",
+ "out_folder_moved_from_requested": false,
+ "areas": [
+  "baker",
+  "stevens",
+  "snoqualmie",
+  "crystal",
+  "whitepass",
+  "mission",
+  "fortynine",
+  "spokane"
+ ],
+ "budget_mb": 860.0,
+ "budget_bytes": 860000000,
+ "mb_unit_bytes": 1000000,
+ "git_commit": "10d0009dc82e50564e017bf043ce1ce4a0f4bbde",
+ "cache_versions": {
+  "dem": 5,
+  "photo": 3,
+  "snowdetail": 1,
+  "snow": 1,
+  "winter": 1
+ },
+ "snowconf_version": "2026-11-26T1226",
+ "background": {
+  "world_zooms": [
+   0,
+   2
+  ],
+  "low_box": [
+   -160.0,
+   25.0,
+   -80.0,
+   70.0
+  ],
+  "low_zooms": [
+   3,
+   5
+  ],
+  "context_box": [
+   -126.0,
+   44.8,
+   -115.5,
+   49.8
+  ],
+  "context_zooms": [
+   6,
+   10
+  ],
+  "zone_margin_deg": {
+   "z11_z12": 0.1,
+   "z13_z14": 0.0
+  },
+  "zone_zooms": [
+   11,
+   14
+  ],
+  "bytes": 211059790,
+  "files": 2190
+ },
+ "extras_included": [],
+ "extras_skipped": [
+  "dem z15 resort boxes",
+  "dem z15 core boxes",
+  "photo z15 resort and core boxes",
+  "snowdetail z15 resort boxes",
+  "dem z16 resort boxes",
+  "photo z16 resort boxes"
+ ],
+ "dropped": [
+  "winter, snow and snowconf tiles outside the zones"
+ ],
+ "extra_sizes_mb": {
+  "dem z15 resort boxes": 76.94,
+  "dem z15 core boxes": 124.26,
+  "photo z15 resort and core boxes": 40.5,
+  "snowdetail z15 resort boxes": 31.54,
+  "dem z16 resort boxes": 207.47,
+  "photo z16 resort boxes": 45.96
+ },
+ "drop_sizes_mb": {
+  "winter, snow and snowconf tiles outside the zones": 76.96,
+  "snowdetail z14 outside the cores": 45.14
+ },
+ "per_layer_zoom_area": {
+  "dem": {
+   "0": {
+    "background": {
+     "files": 1,
+     "bytes": 106274
+    }
+   },
+   "1": {
+    "background": {
+     "files": 4,
+     "bytes": 385992
+    }
+   },
+   "2": {
+    "background": {
+     "files": 16,
+     "bytes": 1417309
+    }
+   },
+   "3": {
+    "background": {
+     "files": 20,
+     "bytes": 1758795
+    }
+   },
+   "4": {
+    "background": {
+     "files": 36,
+     "bytes": 2911436
+    }
+   },
+   "5": {
+    "background": {
+     "files": 90,
+     "bytes": 6498018
+    }
+   },
+   "6": {
+    "background": {
+     "files": 25,
+     "bytes": 2061000
+    }
+   },
+   "7": {
+    "background": {
+     "files": 36,
+     "bytes": 3125371
+    }
+   },
+   "8": {
+    "background": {
+     "files": 80,
+     "bytes": 7928507
+    }
+   },
+   "9": {
+    "background": {
+     "files": 234,
+     "bytes": 19776924
+    }
+   },
+   "10": {
+    "background": {
+     "files": 792,
+     "bytes": 54531472
+    }
+   },
+   "11": {
+    "baker": {
+     "files": 49,
+     "bytes": 6332613
+    },
+    "stevens": {
+     "files": 36,
+     "bytes": 5203743
+    },
+    "snoqualmie": {
+     "files": 24,
+     "bytes": 3297877
+    },
+    "crystal": {
+     "files": 24,
+     "bytes": 3415679
+    },
+    "whitepass": {
+     "files": 18,
+     "bytes": 2490913
+    },
+    "mission": {
+     "files": 32,
+     "bytes": 4232842
+    },
+    "fortynine": {
+     "files": 36,
+     "bytes": 4785856
+    },
+    "spokane": {
+     "files": 24,
+     "bytes": 2949834
+    }
+   },
+   "12": {
+    "baker": {
+     "files": 121,
+     "bytes": 14861488
+    },
+    "stevens": {
+     "files": 90,
+     "bytes": 12248160
+    },
+    "snoqualmie": {
+     "files": 61,
+     "bytes": 7961836
+    },
+    "crystal": {
+     "files": 82,
+     "bytes": 10983139
+    },
+    "whitepass": {
+     "files": 50,
+     "bytes": 6515575
+    },
+    "mission": {
+     "files": 78,
+     "bytes": 9798609
+    },
+    "fortynine": {
+     "files": 72,
+     "bytes": 8790393
+    },
+    "spokane": {
+     "files": 59,
+     "bytes": 6690135
+    }
+   },
+   "13": {
+    "baker": {
+     "files": 208,
+     "bytes": 25831716
+    },
+    "stevens": {
+     "files": 110,
+     "bytes": 13641797
+    },
+    "snoqualmie": {
+     "files": 100,
+     "bytes": 12220576
+    },
+    "crystal": {
+     "files": 90,
+     "bytes": 11142429
+    },
+    "whitepass": {
+     "files": 90,
+     "bytes": 10910676
+    },
+    "mission": {
+     "files": 72,
+     "bytes": 8468647
+    },
+    "fortynine": {
+     "files": 72,
+     "bytes": 8145833
+    },
+    "spokane": {
+     "files": 64,
+     "bytes": 7231126
+    }
+   },
+   "14": {
+    "baker": {
+     "files": 616,
+     "bytes": 69966956
+    },
+    "stevens": {
+     "files": 342,
+     "bytes": 38635418
+    },
+    "snoqualmie": {
+     "files": 272,
+     "bytes": 30476949
+    },
+    "crystal": {
+     "files": 272,
+     "bytes": 30621792
+    },
+    "whitepass": {
+     "files": 272,
+     "bytes": 29885994
+    },
+    "mission": {
+     "files": 210,
+     "bytes": 22458577
+    },
+    "fortynine": {
+     "files": 195,
+     "bytes": 20090600
+    },
+    "spokane": {
+     "files": 182,
+     "bytes": 18887105
+    }
+   }
+  },
+  "photo": {
+   "12": {
+    "baker": {
+     "files": 42,
+     "bytes": 934786
+    },
+    "stevens": {
+     "files": 16,
+     "bytes": 295260
+    },
+    "snoqualmie": {
+     "files": 21,
+     "bytes": 456687
+    },
+    "crystal": {
+     "files": 16,
+     "bytes": 351921
+    },
+    "whitepass": {
+     "files": 16,
+     "bytes": 365086
+    },
+    "mission": {
+     "files": 11,
+     "bytes": 269283
+    },
+    "fortynine": {
+     "files": 10,
+     "bytes": 220240
+    },
+    "spokane": {
+     "files": 11,
+     "bytes": 242084
+    }
+   },
+   "13": {
+    "baker": {
+     "files": 154,
+     "bytes": 3572368
+    },
+    "stevens": {
+     "files": 72,
+     "bytes": 1427401
+    },
+    "snoqualmie": {
+     "files": 60,
+     "bytes": 1362316
+    },
+    "crystal": {
+     "files": 52,
+     "bytes": 1188289
+    },
+    "whitepass": {
+     "files": 56,
+     "bytes": 1348250
+    },
+    "mission": {
+     "files": 42,
+     "bytes": 1027150
+    },
+    "fortynine": {
+     "files": 42,
+     "bytes": 1016661
+    },
+    "spokane": {
+     "files": 30,
+     "bytes": 719004
+    }
+   },
+   "14": {
+    "baker": {
+     "files": 520,
+     "bytes": 13060127
+    },
+    "stevens": {
+     "files": 272,
+     "bytes": 5925959
+    },
+    "snoqualmie": {
+     "files": 208,
+     "bytes": 5041927
+    },
+    "crystal": {
+     "files": 210,
+     "bytes": 5283085
+    },
+    "whitepass": {
+     "files": 210,
+     "bytes": 5720121
+    },
+    "mission": {
+     "files": 156,
+     "bytes": 3975654
+    },
+    "fortynine": {
+     "files": 143,
+     "bytes": 3942800
+    },
+    "spokane": {
+     "files": 120,
+     "bytes": 3198873
+    }
+   }
+  },
+  "winter": {
+   "8": {
+    "baker": {
+     "files": 2,
+     "bytes": 11146
+    },
+    "stevens": {
+     "files": 2,
+     "bytes": 12581
+    },
+    "crystal": {
+     "files": 1,
+     "bytes": 7065
+    },
+    "fortynine": {
+     "files": 1,
+     "bytes": 4109
+    },
+    "spokane": {
+     "files": 1,
+     "bytes": 3350
+    }
+   },
+   "9": {
+    "baker": {
+     "files": 4,
+     "bytes": 34799
+    },
+    "stevens": {
+     "files": 2,
+     "bytes": 17054
+    },
+    "snoqualmie": {
+     "files": 1,
+     "bytes": 11726
+    },
+    "crystal": {
+     "files": 1,
+     "bytes": 17481
+    },
+    "whitepass": {
+     "files": 1,
+     "bytes": 4442
+    },
+    "mission": {
+     "files": 1,
+     "bytes": 10306
+    },
+    "fortynine": {
+     "files": 2,
+     "bytes": 12095
+    },
+    "spokane": {
+     "files": 1,
+     "bytes": 7861
+    }
+   },
+   "10": {
+    "baker": {
+     "files": 9,
+     "bytes": 115474
+    },
+    "stevens": {
+     "files": 5,
+     "bytes": 58586
+    },
+    "snoqualmie": {
+     "files": 2,
+     "bytes": 37917
+    },
+    "crystal": {
+     "files": 2,
+     "bytes": 55046
+    },
+    "whitepass": {
+     "files": 3,
+     "bytes": 21417
+    },
+    "mission": {
+     "files": 2,
+     "bytes": 35028
+    },
+    "fortynine": {
+     "files": 3,
+     "bytes": 33486
+    },
+    "spokane": {
+     "files": 3,
+     "bytes": 28728
+    }
+   },
+   "11": {
+    "baker": {
+     "files": 16,
+     "bytes": 330037
+    },
+    "stevens": {
+     "files": 8,
+     "bytes": 172924
+    },
+    "snoqualmie": {
+     "files": 7,
+     "bytes": 145812
+    },
+    "crystal": {
+     "files": 6,
+     "bytes": 155783
+    },
+    "whitepass": {
+     "files": 7,
+     "bytes": 121678
+    },
+    "mission": {
+     "files": 4,
+     "bytes": 129738
+    },
+    "fortynine": {
+     "files": 6,
+     "bytes": 103347
+    },
+    "spokane": {
+     "files": 6,
+     "bytes": 98407
+    }
+   },
+   "12": {
+    "baker": {
+     "files": 42,
+     "bytes": 938171
+    },
+    "stevens": {
+     "files": 20,
+     "bytes": 551667
+    },
+    "snoqualmie": {
+     "files": 25,
+     "bytes": 562872
+    },
+    "crystal": {
+     "files": 16,
+     "bytes": 431699
+    },
+    "whitepass": {
+     "files": 16,
+     "bytes": 451649
+    },
+    "mission": {
+     "files": 16,
+     "bytes": 474850
+    },
+    "fortynine": {
+     "files": 16,
+     "bytes": 359774
+    },
+    "spokane": {
+     "files": 12,
+     "bytes": 308351
+    }
+   },
+   "13": {
+    "baker": {
+     "files": 154,
+     "bytes": 2775043
+    },
+    "stevens": {
+     "files": 72,
+     "bytes": 1749888
+    },
+    "snoqualmie": {
+     "files": 64,
+     "bytes": 1519138
+    },
+    "crystal": {
+     "files": 56,
+     "bytes": 1304509
+    },
+    "whitepass": {
+     "files": 56,
+     "bytes": 1321633
+    },
+    "mission": {
+     "files": 42,
+     "bytes": 1099783
+    },
+    "fortynine": {
+     "files": 42,
+     "bytes": 977023
+    },
+    "spokane": {
+     "files": 36,
+     "bytes": 885689
+    }
+   },
+   "14": {
+    "baker": {
+     "files": 520,
+     "bytes": 6835420
+    },
+    "stevens": {
+     "files": 272,
+     "bytes": 4867320
+    },
+    "snoqualmie": {
+     "files": 210,
+     "bytes": 3587090
+    },
+    "crystal": {
+     "files": 210,
+     "bytes": 3555607
+    },
+    "whitepass": {
+     "files": 210,
+     "bytes": 3629513
+    },
+    "mission": {
+     "files": 156,
+     "bytes": 2926152
+    },
+    "fortynine": {
+     "files": 143,
+     "bytes": 2422716
+    },
+    "spokane": {
+     "files": 132,
+     "bytes": 2344496
+    }
+   }
+  },
+  "snow": {
+   "8": {
+    "baker": {
+     "files": 2,
+     "bytes": 15967
+    },
+    "stevens": {
+     "files": 2,
+     "bytes": 18232
+    },
+    "crystal": {
+     "files": 1,
+     "bytes": 11730
+    },
+    "fortynine": {
+     "files": 1,
+     "bytes": 5585
+    },
+    "spokane": {
+     "files": 1,
+     "bytes": 3884
+    }
+   },
+   "9": {
+    "baker": {
+     "files": 4,
+     "bytes": 50496
+    },
+    "stevens": {
+     "files": 2,
+     "bytes": 25967
+    },
+    "snoqualmie": {
+     "files": 1,
+     "bytes": 19914
+    },
+    "crystal": {
+     "files": 1,
+     "bytes": 33276
+    },
+    "whitepass": {
+     "files": 1,
+     "bytes": 5793
+    },
+    "mission": {
+     "files": 1,
+     "bytes": 15313
+    },
+    "fortynine": {
+     "files": 2,
+     "bytes": 20067
+    },
+    "spokane": {
+     "files": 1,
+     "bytes": 12983
+    }
+   },
+   "10": {
+    "baker": {
+     "files": 9,
+     "bytes": 150029
+    },
+    "stevens": {
+     "files": 5,
+     "bytes": 86185
+    },
+    "snoqualmie": {
+     "files": 2,
+     "bytes": 63681
+    },
+    "crystal": {
+     "files": 2,
+     "bytes": 101931
+    },
+    "whitepass": {
+     "files": 3,
+     "bytes": 35405
+    },
+    "mission": {
+     "files": 2,
+     "bytes": 47459
+    },
+    "fortynine": {
+     "files": 3,
+     "bytes": 63854
+    },
+    "spokane": {
+     "files": 3,
+     "bytes": 50783
+    }
+   },
+   "11": {
+    "baker": {
+     "files": 16,
+     "bytes": 346869
+    },
+    "stevens": {
+     "files": 8,
+     "bytes": 230389
+    },
+    "snoqualmie": {
+     "files": 7,
+     "bytes": 227178
+    },
+    "crystal": {
+     "files": 6,
+     "bytes": 247621
+    },
+    "whitepass": {
+     "files": 7,
+     "bytes": 219701
+    },
+    "mission": {
+     "files": 4,
+     "bytes": 145582
+    },
+    "fortynine": {
+     "files": 6,
+     "bytes": 210291
+    },
+    "spokane": {
+     "files": 6,
+     "bytes": 173226
+    }
+   },
+   "12": {
+    "baker": {
+     "files": 42,
+     "bytes": 806423
+    },
+    "stevens": {
+     "files": 20,
+     "bytes": 631977
+    },
+    "snoqualmie": {
+     "files": 25,
+     "bytes": 724217
+    },
+    "crystal": {
+     "files": 16,
+     "bytes": 587120
+    },
+    "whitepass": {
+     "files": 16,
+     "bytes": 718253
+    },
+    "mission": {
+     "files": 16,
+     "bytes": 410380
+    },
+    "fortynine": {
+     "files": 16,
+     "bytes": 700020
+    },
+    "spokane": {
+     "files": 12,
+     "bytes": 466833
+    }
+   },
+   "13": {
+    "baker": {
+     "files": 154,
+     "bytes": 2024506
+    },
+    "stevens": {
+     "files": 72,
+     "bytes": 1638133
+    },
+    "snoqualmie": {
+     "files": 64,
+     "bytes": 1685485
+    },
+    "crystal": {
+     "files": 56,
+     "bytes": 1482521
+    },
+    "whitepass": {
+     "files": 56,
+     "bytes": 1716772
+    },
+    "mission": {
+     "files": 42,
+     "bytes": 742748
+    },
+    "fortynine": {
+     "files": 42,
+     "bytes": 1655340
+    },
+    "spokane": {
+     "files": 36,
+     "bytes": 1163227
+    }
+   },
+   "14": {
+    "baker": {
+     "files": 520,
+     "bytes": 4550000
+    },
+    "stevens": {
+     "files": 272,
+     "bytes": 4307370
+    },
+    "snoqualmie": {
+     "files": 210,
+     "bytes": 3933637
+    },
+    "crystal": {
+     "files": 210,
+     "bytes": 4089760
+    },
+    "whitepass": {
+     "files": 210,
+     "bytes": 4762754
+    },
+    "mission": {
+     "files": 156,
+     "bytes": 1899921
+    },
+    "fortynine": {
+     "files": 143,
+     "bytes": 4437174
+    },
+    "spokane": {
+     "files": 132,
+     "bytes": 3046713
+    }
+   }
+  },
+  "snowconf": {
+   "8": {
+    "baker": {
+     "files": 2,
+     "bytes": 22641
+    },
+    "stevens": {
+     "files": 2,
+     "bytes": 39937
+    },
+    "crystal": {
+     "files": 1,
+     "bytes": 20196
+    },
+    "fortynine": {
+     "files": 1,
+     "bytes": 12251
+    },
+    "spokane": {
+     "files": 1,
+     "bytes": 7552
+    }
+   },
+   "9": {
+    "baker": {
+     "files": 4,
+     "bytes": 79275
+    },
+    "stevens": {
+     "files": 2,
+     "bytes": 58729
+    },
+    "snoqualmie": {
+     "files": 1,
+     "bytes": 36863
+    },
+    "crystal": {
+     "files": 1,
+     "bytes": 43509
+    },
+    "whitepass": {
+     "files": 1,
+     "bytes": 15812
+    },
+    "mission": {
+     "files": 1,
+     "bytes": 31533
+    },
+    "fortynine": {
+     "files": 2,
+     "bytes": 37116
+    },
+    "spokane": {
+     "files": 1,
+     "bytes": 20921
+    }
+   },
+   "10": {
+    "baker": {
+     "files": 9,
+     "bytes": 272816
+    },
+    "stevens": {
+     "files": 5,
+     "bytes": 193017
+    },
+    "snoqualmie": {
+     "files": 2,
+     "bytes": 78236
+    },
+    "crystal": {
+     "files": 3,
+     "bytes": 137828
+    },
+    "whitepass": {
+     "files": 2,
+     "bytes": 53913
+    },
+    "mission": {
+     "files": 2,
+     "bytes": 73836
+    },
+    "fortynine": {
+     "files": 3,
+     "bytes": 77348
+    },
+    "spokane": {
+     "files": 3,
+     "bytes": 71060
+    }
+   },
+   "11": {
+    "baker": {
+     "files": 16,
+     "bytes": 684588
+    },
+    "stevens": {
+     "files": 8,
+     "bytes": 384818
+    },
+    "snoqualmie": {
+     "files": 7,
+     "bytes": 306136
+    },
+    "crystal": {
+     "files": 7,
+     "bytes": 334780
+    },
+    "whitepass": {
+     "files": 6,
+     "bytes": 260845
+    },
+    "mission": {
+     "files": 4,
+     "bytes": 149758
+    },
+    "fortynine": {
+     "files": 6,
+     "bytes": 168982
+    },
+    "spokane": {
+     "files": 6,
+     "bytes": 173315
+    }
+   },
+   "12": {
+    "baker": {
+     "files": 42,
+     "bytes": 1556333
+    },
+    "stevens": {
+     "files": 23,
+     "bytes": 925746
+    },
+    "snoqualmie": {
+     "files": 22,
+     "bytes": 753776
+    },
+    "crystal": {
+     "files": 20,
+     "bytes": 809918
+    },
+    "whitepass": {
+     "files": 12,
+     "bytes": 454906
+    },
+    "mission": {
+     "files": 16,
+     "bytes": 459866
+    },
+    "fortynine": {
+     "files": 16,
+     "bytes": 340306
+    },
+    "spokane": {
+     "files": 12,
+     "bytes": 278126
+    }
+   },
+   "13": {
+    "baker": {
+     "files": 154,
+     "bytes": 4307552
+    },
+    "stevens": {
+     "files": 76,
+     "bytes": 2373038
+    },
+    "snoqualmie": {
+     "files": 60,
+     "bytes": 1642797
+    },
+    "crystal": {
+     "files": 63,
+     "bytes": 2079460
+    },
+    "whitepass": {
+     "files": 49,
+     "bytes": 1421606
+    },
+    "mission": {
+     "files": 42,
+     "bytes": 954807
+    },
+    "fortynine": {
+     "files": 42,
+     "bytes": 653257
+    },
+    "spokane": {
+     "files": 36,
+     "bytes": 598834
+    }
+   }
+  },
+  "snowdetail": {
+   "13": {
+    "baker": {
+     "files": 154,
+     "bytes": 13371435
+    },
+    "stevens": {
+     "files": 25,
+     "bytes": 1718216
+    },
+    "snoqualmie": {
+     "files": 20,
+     "bytes": 1329022
+    },
+    "crystal": {
+     "files": 20,
+     "bytes": 1040946
+    },
+    "whitepass": {
+     "files": 25,
+     "bytes": 1036290
+    },
+    "mission": {
+     "files": 16,
+     "bytes": 1061445
+    },
+    "fortynine": {
+     "files": 12,
+     "bytes": 606987
+    },
+    "spokane": {
+     "files": 12,
+     "bytes": 404849
+    }
+   },
+   "14": {
+    "baker": {
+     "files": 520,
+     "bytes": 49907380
+    },
+    "stevens": {
+     "files": 72,
+     "bytes": 5624801
+    },
+    "snoqualmie": {
+     "files": 63,
+     "bytes": 4273275
+    },
+    "crystal": {
+     "files": 63,
+     "bytes": 3459926
+    },
+    "whitepass": {
+     "files": 72,
+     "bytes": 3486363
+    },
+    "mission": {
+     "files": 42,
+     "bytes": 3792034
+    },
+    "fortynine": {
+     "files": 42,
+     "bytes": 2039497
+    },
+    "spokane": {
+     "files": 30,
+     "bytes": 1252996
+    }
+   }
+  },
+  "trees": {
+   "15": {
+    "baker": {
+     "files": 129,
+     "bytes": 6278570
+    }
+   }
+  }
+ },
+ "per_layer": {
+  "dem": {
+   "files": 5357,
+   "bytes": 569675981
+  },
+  "photo": {
+   "files": 2490,
+   "bytes": 60945332
+  },
+  "winter": {
+   "files": 2647,
+   "bytes": 47677476
+  },
+  "snow": {
+   "files": 2647,
+   "bytes": 50820675
+  },
+  "snowconf": {
+   "files": 794,
+   "bytes": 23457939
+  },
+  "snowdetail": {
+   "files": 1188,
+   "bytes": 94405462
+  },
+  "trees": {
+   "files": 129,
+   "bytes": 6278570
+  }
+ },
+ "blank_overlay_tiles": {
+  "winter": 0,
+  "snow": 0,
+  "snowdetail": 38,
+  "snowconf": 0
+ },
+ "dem_sources": {
+  "lidar": 2174,
+  "aws": 2218,
+  "fetched": 965,
+  "enlarged": 0,
+  "missing": 0
+ },
+ "photo_sources": {
+  "incomplete": 48,
+  "naip2023": 2490
+ },
+ "missing": {
+  "dem": 0,
+  "photo": 48
+ },
+ "terrain_fetch": {
+  "asked": false,
+  "fetched_this_run": 0,
+  "failed": 0,
+  "still_missing": 0
+ },
+ "info_files_rewritten": {
+  "winter/info.json": [
+   "$.zoom [8, 15] -> [8, 14]",
+   "$.areas[0](baker).zoom [8, 15] -> [8, 14]",
+   "$.areas[1](stevens).zoom [8, 15] -> [8, 14]",
+   "$.areas[2](snoqualmie).zoom [8, 15] -> [8, 14]",
+   "$.areas[3](crystal).zoom [8, 15] -> [8, 14]",
+   "$.areas[4](whitepass).zoom [8, 15] -> [8, 14]",
+   "$.areas[5](mission).zoom [8, 15] -> [8, 14]",
+   "$.areas[6](fortynine).zoom [8, 15] -> [8, 14]",
+   "$.areas[7](spokane).zoom [8, 15] -> [8, 14]",
+   "$.areas[0](baker).bounds [-122.15, 48.6, -121.35, 49.0] -> [-122.05, 48.65, -121.5, 48.93]",
+   "$.areas[1](stevens).bounds [-121.3102, 47.613, -120.8798, 47.887] -> [-121.27, 47.64, -120.92, 47.86]",
+   "$.areas[2](snoqualmie).bounds [-121.5999, 47.293, -121.2301, 47.547] -> [-121.56, 47.32, -121.27, 47.52]",
+   "$.areas[3](crystal).bounds [-121.6796, 46.793, -121.3104, 47.057] -> [-121.64, 46.82, -121.35, 47.03]",
+   "$.areas[4](whitepass).bounds [-121.5894, 46.493, -121.2106, 46.757] -> [-121.55, 46.52, -121.25, 46.73]",
+   "$.areas[5](mission).bounds [-120.5998, 47.163, -120.2602, 47.387] -> [-120.56, 47.19, -120.3, 47.36]",
+   "$.areas[6](fortynine).bounds [-117.7306, 48.193, -117.3994, 48.397] -> [-117.69, 48.22, -117.44, 48.37]",
+   "$.areas[7](spokane).bounds [-117.2703, 47.823, -116.9597, 48.017] -> [-117.23, 47.85, -117.0, 47.99]",
+   "$.bounds [-122.15, 48.6, -121.35, 49.0] -> [-122.05, 48.65, -121.5, 48.93]"
+  ],
+  "snow/info.json": [
+   "$.areas[0](baker).bounds [-122.15, 48.6, -121.35, 49.0] -> [-122.05, 48.65, -121.5, 48.93]",
+   "$.areas[1](stevens).bounds [-121.3102, 47.613, -120.8798, 47.887] -> [-121.27, 47.64, -120.92, 47.86]",
+   "$.areas[2](snoqualmie).bounds [-121.5999, 47.293, -121.2301, 47.547] -> [-121.56, 47.32, -121.27, 47.52]",
+   "$.areas[3](crystal).bounds [-121.6796, 46.793, -121.3104, 47.057] -> [-121.64, 46.82, -121.35, 47.03]",
+   "$.areas[4](whitepass).bounds [-121.5894, 46.493, -121.2106, 46.757] -> [-121.55, 46.52, -121.25, 46.73]",
+   "$.areas[5](mission).bounds [-120.5998, 47.163, -120.2602, 47.387] -> [-120.56, 47.19, -120.3, 47.36]",
+   "$.areas[6](fortynine).bounds [-117.7306, 48.193, -117.3994, 48.397] -> [-117.69, 48.22, -117.44, 48.37]",
+   "$.areas[7](spokane).bounds [-117.2703, 47.823, -116.9597, 48.017] -> [-117.23, 47.85, -117.0, 47.99]",
+   "$.bounds [-122.15, 48.6, -121.35, 49.0] -> [-122.05, 48.65, -121.5, 48.93]"
+  ],
+  "snowdetail/info.json": [
+   "$.maxzoom 17 -> 14",
+   "$.areas[0](baker).maxzoom 17 -> 14",
+   "$.areas[1](stevens).maxzoom 17 -> 14",
+   "$.areas[2](snoqualmie).maxzoom 17 -> 14",
+   "$.areas[3](crystal).maxzoom 17 -> 14",
+   "$.areas[4](whitepass).maxzoom 17 -> 14",
+   "$.areas[5](mission).maxzoom 17 -> 14",
+   "$.areas[6](fortynine).maxzoom 17 -> 14",
+   "$.areas[7](spokane).maxzoom 17 -> 14"
+  ],
+  "snowconf/info.json": [
+   "$.areas[0](baker).bounds_lonlat [-122.2, 48.55, -121.35, 49.03] -> [-122.05, 48.65, -121.5, 48.93]",
+   "$.areas[1](stevens).bounds_lonlat [-121.42, 47.54, -120.77, 47.96] -> [-121.27, 47.64, -120.92, 47.86]",
+   "$.areas[2](snoqualmie).bounds_lonlat [-121.71, 47.22, -121.12, 47.62] -> [-121.56, 47.32, -121.27, 47.52]",
+   "$.areas[3](crystal).bounds_lonlat [-121.79, 46.72, -121.2, 47.13] -> [-121.64, 46.82, -121.35, 47.03]",
+   "$.areas[4](whitepass).bounds_lonlat [-121.7, 46.42, -121.1, 46.83] -> [-121.55, 46.52, -121.25, 46.73]",
+   "$.areas[5](mission).bounds_lonlat [-120.71, 47.09, -120.15, 47.46] -> [-120.56, 47.19, -120.3, 47.36]",
+   "$.areas[6](fortynine).bounds_lonlat [-117.84, 48.12, -117.29, 48.47] -> [-117.69, 48.22, -117.44, 48.37]",
+   "$.areas[7](spokane).bounds_lonlat [-117.38, 47.75, -116.85, 48.09] -> [-117.23, 47.85, -117.0, 47.99]"
+  ]
+ },
+ "replaced_files_from_earlier_run": [
+  "missing.json"
+ ],
+ "replaced_count": 1,
+ "identical_files_kept": 15260,
+ "audit": {
+  "data_folder_reads_allowed": 24464,
+  "blocked": 0
+ },
+ "import_side_effects": {
+  "new_threads": [],
+  "user_and_log_folders_changed": false,
+  "offline_flags": [
+   true,
+   true,
+   true
+  ]
+ },
+ "notes": [
+  "crystal: exported with the Pierce County 2026 data (no --crystal-without-pierce in version 1)"
+ ],
+ "demo_extent": {
+  "photo": {
+   "zone": 14,
+   "core": 14,
+   "resort": 14
+  },
+  "snowdetail": {
+   "zone": 14,
+   "core": 14,
+   "resort": 14
+  }
+ },
+ "front_end_requirements": [
+  "Terrain availability must come from demo-extent show at every level, 0 to 5 included: z0-z2 cover the world, z3-z5 only lon -160.0 to -80.0, lat 25.0 to 70.0; any other tile there is not exported (404) and must be enlarged by the 3D map from its parent.",
+  "Photo layers: minimumLevel 12 (no lower photo zoom is exported) and maximumLevel from demo-extent photo per box class.",
+  "Snow detail: info.json maxzoom is capped to 14 (demo-extent snowdetail.zone); deeper box classes in demo-extent snowdetail need their own layers.",
+  "Terrain z13-z14 reaches 0.0 degree past each zone box (z11-z12: 0.1); read adds one tile. A camera clamp that reaches past read shows 'Outside the demo area' near zone edges."
+ ],
+ "seconds": 78,
+ "written_bytes_before_report": 853305717,
+ "final_bytes": 853329112,
+ "final_mb": 853.33,
+ "final_files": 15262
+}
