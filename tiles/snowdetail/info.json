@@ -1,0 +1,257 @@
+{
+ "name": "snowdetail",
+ "description": "High-detail ground masks so winter snow can be drawn with crisp edges. Snow where coarse snow AND NOT tree AND NOT steep rock AND NOT water.",
+ "tile_size": 256,
+ "projection": "web mercator XYZ",
+ "minzoom": 13,
+ "maxzoom": 14,
+ "tiles_per_zoom": {
+  "13": 154,
+  "14": 520,
+  "15": 2040,
+  "16": 7979,
+  "17": 31512
+ },
+ "total_bytes": 2762206058,
+ "channels": {
+  "R": "tree canopy, 0..255 (255 = certain crown). Summer NAIP NDVI + visible darkness.",
+  "G": "steep rock, 0..255. Lidar slope ramp 45 deg (0) to 60 deg (255) over a ~3 m window; plus photo rock (bare, non-green, non-snow ground) on 33-45 deg slopes at <= 50 % (value <= 128).",
+  "B": "open water, 0..255. NAIP near-infrared absorption restricted to ground flatter than ~18 deg.",
+  "A": "255 where data is valid, 0 where unknown (outside NAIP/lidar coverage)."
+ },
+ "bounds_lonlat": [
+  -122.05,
+  48.65,
+  -121.5,
+  48.93
+ ],
+ "sources": {
+  "naip": {
+   "collection": "USDA NAIP 4-band (R,G,B,NIR) via Microsoft Planetary Computer public STAC",
+   "year": 2023,
+   "acquisition_dates": [
+    "2023-09-14",
+    "2023-09-15",
+    "2023-09-21"
+   ],
+   "resolution_m": 0.6,
+   "note": "USGS NAIPPlus ImageServer only has 2017 here; 2023 is the newest with NIR"
+  },
+  "lidar": "USGS 3DEP 1 m DEM (WA_MtBaker_2015, WA_Western_North_2016) via local /dem z17 tiles"
+ },
+ "thresholds": {
+  "tree": "smoothstep(R 125->80) * smoothstep(NDVI 0.20->0.30); or dark crowns smoothstep(R 62->42)*smoothstep(NDVI 0.05->0.15)",
+  "water": "smoothstep(NIR 70->40) * smoothstep(-NDVI 0.10->0.25) * smoothstep(slope 18->8)",
+  "rock_steep": "(slope-45)/15 clamped"
+ },
+ "built": "2026-11-25",
+ "areas": [
+  {
+   "id": "baker",
+   "bounds_lonlat": [
+    -122.05,
+    48.65,
+    -121.5,
+    48.93
+   ],
+   "minzoom": 13,
+   "maxzoom": 14,
+   "tiles_per_zoom": {
+    "13": 154,
+    "14": 520,
+    "15": 2040,
+    "16": 7979,
+    "17": 31512
+   },
+   "total_bytes": 2762206058
+  },
+  {
+   "id": "stevens",
+   "bounds_lonlat": [
+    -121.17,
+    47.69,
+    -121.01,
+    47.81
+   ],
+   "minzoom": 13,
+   "maxzoom": 14,
+   "tiles_per_zoom": {
+    "13": 25,
+    "14": 72,
+    "15": 272,
+    "16": 1020,
+    "17": 3894
+   },
+   "total_bytes": 238875238,
+   "naip_year": 2021,
+   "naip_dates": [
+    "2021-07-23",
+    "2021-07-26",
+    "2021-10-30"
+   ],
+   "naip_items": 16,
+   "built": "2026-11-26",
+   "tree_rule": "baker rule x (1 - meadow guard): NIR grey opening 15 px disk, smoothstep 130->160"
+  },
+  {
+   "id": "snoqualmie",
+   "bounds_lonlat": [
+    -121.48,
+    47.36,
+    -121.34,
+    47.48
+   ],
+   "minzoom": 13,
+   "maxzoom": 14,
+   "tiles_per_zoom": {
+    "13": 19,
+    "14": 57,
+    "15": 218,
+    "16": 788,
+    "17": 3086
+   },
+   "total_bytes": 178116105,
+   "naip_year": 2021,
+   "naip_dates": [
+    "2021-07-25"
+   ],
+   "naip_items": 8,
+   "built": "2026-11-26",
+   "tree_rule": "baker rule x (1 - meadow guard): NIR grey opening 15 px disk, smoothstep 130->160"
+  },
+  {
+   "id": "crystal",
+   "bounds_lonlat": [
+    -121.56,
+    46.86,
+    -121.43,
+    46.98
+   ],
+   "minzoom": 13,
+   "maxzoom": 14,
+   "tiles_per_zoom": {
+    "13": 18,
+    "14": 57,
+    "15": 196,
+    "16": 725,
+    "17": 2699
+   },
+   "total_bytes": 145960698,
+   "naip_year": 2021,
+   "naip_dates": [
+    "2021-07-18"
+   ],
+   "naip_items": 8,
+   "built": "2026-11-26",
+   "tree_rule": "baker rule x (1 - meadow guard): NIR grey opening 15 px disk, smoothstep 130->160"
+  },
+  {
+   "id": "whitepass",
+   "bounds_lonlat": [
+    -121.47,
+    46.57,
+    -121.32,
+    46.68
+   ],
+   "minzoom": 13,
+   "maxzoom": 14,
+   "tiles_per_zoom": {
+    "13": 20,
+    "14": 54,
+    "15": 192,
+    "16": 713,
+    "17": 2700
+   },
+   "total_bytes": 141457650,
+   "naip_year": 2021,
+   "naip_dates": [
+    "2021-07-12",
+    "2021-07-18",
+    "2021-07-23"
+   ],
+   "naip_items": 13,
+   "built": "2026-11-26",
+   "tree_rule": "baker rule x (1 - meadow guard): NIR grey opening 15 px disk, smoothstep 130->160"
+  },
+  {
+   "id": "mission",
+   "bounds_lonlat": [
+    -120.49,
+    47.235,
+    -120.36,
+    47.32
+   ],
+   "minzoom": 13,
+   "maxzoom": 14,
+   "tiles_per_zoom": {
+    "13": 16,
+    "14": 42,
+    "15": 156,
+    "16": 575,
+    "17": 2254
+   },
+   "total_bytes": 165972852,
+   "naip_year": 2021,
+   "naip_dates": [
+    "2021-07-06",
+    "2021-07-08"
+   ],
+   "naip_items": 12,
+   "built": "2026-11-26",
+   "tree_rule": "baker rule x (1 - meadow guard): NIR grey opening 15 px disk, smoothstep 130->160"
+  },
+  {
+   "id": "fortynine",
+   "bounds_lonlat": [
+    -117.62,
+    48.26,
+    -117.5,
+    48.33
+   ],
+   "minzoom": 13,
+   "maxzoom": 14,
+   "tiles_per_zoom": {
+    "13": 12,
+    "14": 42,
+    "15": 132,
+    "16": 460,
+    "17": 1755
+   },
+   "total_bytes": 89149451,
+   "naip_year": 2021,
+   "naip_dates": [
+    "2021-07-11"
+   ],
+   "naip_items": 12,
+   "built": "2026-11-26",
+   "tree_rule": "baker rule x (1 - meadow guard): NIR grey opening 15 px disk, smoothstep 130->160"
+  },
+  {
+   "id": "spokane",
+   "bounds_lonlat": [
+    -117.16,
+    47.89,
+    -117.06,
+    47.95
+   ],
+   "minzoom": 13,
+   "maxzoom": 14,
+   "tiles_per_zoom": {
+    "13": 12,
+    "14": 30,
+    "15": 90,
+    "16": 342,
+    "17": 1258
+   },
+   "total_bytes": 52344856,
+   "naip_year": 2021,
+   "naip_dates": [
+    "2021-07-04",
+    "2021-07-11"
+   ],
+   "naip_items": 8,
+   "built": "2026-11-26",
+   "tree_rule": "baker rule x (1 - meadow guard): NIR grey opening 15 px disk, smoothstep 130->160"
+  }
+ ]
+}
