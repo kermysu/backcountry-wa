@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/backcountry-wa/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Backcountry WA</title>
+    <script>window.CESIUM_BASE_URL = '/backcountry-wa/cesium/';</script>
+    <script type="module" crossorigin src="/backcountry-wa/assets/index-CyJISnmj.js"></script>
+    <link rel="stylesheet" crossorigin href="/backcountry-wa/assets/index-BRoJkC2l.css">
+    <link rel="modulepreload" crossorigin href="/backcountry-wa/assets/App-CHks1Wzo.js">
+  <link rel="preload" as="style" crossorigin href="/backcountry-wa/assets/App-BaKN5k1N.css">
+  </head>
+  <body>
+    <!-- Opener: one snow crystal drawn in 1s and 0s. Inline so it paints before the app code loads. No text on purpose.
+         A dot appears, the crystal grows out from its centre in 3D, then tumbles in the light. When the map is ready
+         (the app calls window.__bcwOpener.ready()) it blows away as powder and the map shows through. The earliest
+         exit starts about 3.4 s in; click or any key skips. #opener-t=3 freezes a frame (for checking the look).
+         Studies it came from: examples/opener-3d.html.
+         The drawing runs in a background worker when the browser can do that (2026-11-27), so the map loading on the
+         main thread cannot make it stutter. If it cannot, the very same drawing code runs on the page as before.
+         #opener-main forces the on-page way (for comparing the two). The look is the same either way.
+         The file as it was before that change: .claude/handoffs/opener-offthread-before.index.html.txt -->
+    <style>#bcw-opener{z-index:99999;opacity:1;background:#000;transition:opacity .7s .6s;position:fixed;inset:0;overflow:hidden}#bcw-opener.out{opacity:0;pointer-events:none}#bcw-opener canvas{width:100%;height:100%;display:block;position:absolute;inset:0}</style>
+    <div id="bcw-opener" aria-hidden="true"><canvas></canvas></div>
+    <script>
+      (function () {
+        var el = document.getElementById('bcw-opener');
+        var gone = false, eng = null, wk = null, wkUrl = '', capT = 0, sizeT = 0;
+        function remove() {
+          if (gone) return; gone = true;
+          clearTimeout(capT); clearInterval(sizeT);
+          try { if (eng) eng.stop(); } catch (e) {}
+          try { if (wk) wk.terminate(); if (wkUrl) URL.revokeObjectURL(wkUrl); } catch (e) {}
+          if (el && el.parentNode) el.parentNode.removeChild(el);
+        }
+
+        // The drawing itself. It uses nothing from the page, so the same code runs on the page or in a worker.
+        // g: cv (canvas), calm, hold (seconds as text, or null), start (Date.now() when the opener began),
+        //    W, H, dpr (first size), measure(set) (page only: reads the size every frame), left() (the exit has
+        //    begun), fail() (the crystal could not be built), drawn() (first picture is out; optional).
+        function engine(g) {
+          var cv = g.cv, ctx = cv.getContext('2d');
+          var calm = g.calm, hold = g.hold;
+          // GROW0: the crystal starts growing. MIN: earliest the exit starts (the exit takes ~1.4 s). CAP: safety net if the map never reports ready.
+          var GROW0 = 0.6, MIN = 3.4, CAP = 30;
+          var off = Date.now() - performance.now() - g.start; // a frame time stamp + off = ms since the opener began
+          var raf = 0, stopped = false, ready = false, exitT = -1, calmDone = false, last = 0;
+          var nW = g.W || 0, nH = g.H || 0, nD = g.dpr || 1;
+          var W = 0, H = 0, dpr = 1, R = 92, C = 0, chh = 1, cw = 1, x0 = 0, zb, cr, cg, cb, STY = {};
+          var cyw = 1, syw = 0, cp = 1, sp = 0, sc = 1, bt = -1, KP = null;
+
+          function rnd(n) { var s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); }
+          function fr(v) { return v - Math.floor(v); }
+
+          // The crystal: a flat six-armed plate. Its outline is tested on a fine even grid so the arms come out solid, and each
+          // arm is a low ridge (thick along its middle, thin at the edge) so it catches the light. Each point is
+          // [x, y, z, normal x, y, z, distance from the centre along its arm, random number].
+          function build() {
+            var SG = [], out = [], ordAt = 0, a, b, s;
+            function seg(ax0, az0, ax1, az1, w0, w1, o0) { var len = Math.sqrt((ax1 - ax0) * (ax1 - ax0) + (az1 - az0) * (az1 - az0)); SG.push([ax0, az0, (ax1 - ax0) / len, (az1 - az0) / len, len, w0, w1, o0]); }
+            for (a = 0; a < 6; a++) {
+              var an = a * Math.PI / 3, ax = Math.cos(an), az = Math.sin(an), br = [[0.3, 0.34], [0.5, 0.3], [0.7, 0.2], [0.86, 0.1]];
+              seg(0, 0, ax, az, 0.08, 0.03, 0);
+              for (b = 0; b < 4; b++) for (s = -1; s <= 1; s += 2) { var bn = an + s * Math.PI / 3; seg(ax * br[b][0], az * br[b][0], ax * br[b][0] + Math.cos(bn) * br[b][1], az * br[b][0] + Math.sin(bn) * br[b][1], 0.048, 0.02, br[b][0]); }
+            }
+            function hgt(x, z) { // thickness at a spot on the plate, or 0 outside the crystal
+              var best = 0, k, q;
+              for (k = 0; k < SG.length; k++) {
+                q = SG[k]; var dx = x - q[0], dz = z - q[1], u = dx * q[2] + dz * q[3]; u = u < 0 ? 0 : u > q[4] ? q[4] : u;
+                var ex = dx - q[2] * u, ez = dz - q[3] * u, d = Math.sqrt(ex * ex + ez * ez), w = q[5] + (q[6] - q[5]) * u / q[4];
+                if (d < w) { var v = 0.016 + 0.085 * (1 - d / w) * (w / 0.08); if (v > best) { best = v; ordAt = q[7] + u; } }
+              }
+              var r = Math.sqrt(x * x + z * z), la = Math.atan2(z, x) / (Math.PI / 3), hd = r * Math.cos((la - Math.floor(la) - 0.5) * Math.PI / 3);
+              if (hd < 0.2) { var hv = 0.035 + 0.035 * (1 - hd / 0.2); if (hv > best) { best = hv; ordAt = r; } }
+              return best;
+            }
+            var st = 0.0075, e = 0.004;
+            for (var z = -1.12; z <= 1.12; z += st) for (var x = -1.12; x <= 1.12; x += st) {
+              var h = hgt(x, z); if (h <= 0) continue;
+              var o = ordAt, gx = (hgt(x + e, z) - hgt(x - e, z)) / (2 * e), gz = (hgt(x, z + e) - hgt(x, z - e)) / (2 * e), l = Math.sqrt(gx * gx + gz * gz + 1), sd = rnd(out.length * 0.417);
+              out.push(x, h, z, -gx / l, 1 / l, -gz / l, o, sd, x, -h, z, -gx / l, -1 / l, -gz / l, o, sd);
+            }
+            KP = new Float32Array(out); calmDone = false;
+          }
+
+          // The picture is a grid of characters with a depth value per cell, so nearer parts of the crystal hide farther ones.
+          function size(w, h, d) { nW = w; nH = h; nD = d; }
+          function layout() {
+            dpr = nD;
+            W = nW; H = nH;
+            R = Math.max(56, Math.min(92, Math.round(H / 9.5)));
+            chh = H / R; cw = chh * 0.6; C = Math.min(360, Math.ceil(W / cw)); x0 = (W - C * cw) / 2;
+            cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+            var n = C * R; zb = new Float32Array(n); cr = new Uint8Array(n); cg = new Uint8Array(n); cb = new Uint8Array(n);
+          }
+          function cell(c, r, z, rr, gg, bb) {
+            c = Math.round(c); r = Math.round(r); if (c < 0 || c >= C || r < 0 || r >= R) return;
+            var i = r * C + c; if (z <= zb[i]) return;
+            zb[i] = z; cr[i] = rr > 255 ? 255 : rr; cg[i] = gg > 255 ? 255 : gg; cb[i] = bb > 255 ? 255 : bb;
+          }
+          // Put one point of the crystal on the grid: turn it, blow it away during the exit, add perspective.
+          function emit(x, y, z, rr, gg, bb, seed) {
+            var X = x * cyw + z * syw, Z = -x * syw + z * cyw, Y = y * cp - Z * sp, D = y * sp + Z * cp;
+            if (bt > 0) { // powder: the right side goes first, the wind carries it right and up
+              var tau = bt - ((1.3 - X) / 2.6 * 0.9 + seed * 0.35);
+              if (tau > 0) {
+                if (fr(seed * 7.3) > 0.4) return;
+                var f = 1 - tau / 1.15; if (f <= 0) return;
+                X += tau * (0.8 + seed * 1.3) + tau * tau * 0.9; Y += Math.sin(seed * 40 + tau * 5) * 0.09 * tau + (fr(seed * 3.1) - 0.35) * 0.6 * tau;
+                rr *= f; gg *= f; bb *= f;
+              }
+            }
+            var s = sc / (1 - D * 0.16);
+            cell(C / 2 + X * s / cw, R / 2 - Y * s / chh, D, rr, gg, bb);
+          }
+          // How much light a surface facing (nx, ny, nz) gets. The light is low and to the left.
+          function lam(nx, ny, nz) { var X = nx * cyw + nz * syw, Z = -nx * syw + nz * cyw, v = X * -0.72 + (ny * cp - Z * sp) * 0.42 + (ny * sp + Z * cp) * 0.55; return v > 0 ? v : 0; }
+
+          function draw(t) {
+            var tt = calm ? 4 : t, k, i = 0, lastQ = -1;
+            zb.fill(-1e9);
+            cyw = Math.cos(tt * 0.45); syw = Math.sin(tt * 0.45); var pitch = 0.95 + 0.42 * Math.sin(tt * 0.75); cp = Math.cos(pitch); sp = Math.sin(pitch);
+            sc = Math.min(H, W * 0.6) * 0.36 * 1.2;
+            bt = exitT < 0 || calm ? -1 : (t - exitT) * 1.6;
+            if (tt < 0.75) { var dn = tt < 0.3 ? 0 : tt < 0.55 ? 1 : 2; for (k = -dn; k <= dn; k++) cell((C >> 1) + k, R >> 1, 1e8, 255, 255, 255); } // the dot it starts from
+            if (KP) { var gr = (tt - GROW0) / 2.0 * 1.3;
+              for (k = 0; k < KP.length; k += 8) {
+                var dd = gr - KP[k + 6]; if (dd < 0) continue;
+                var l = lam(KP[k + 3], KP[k + 4], KP[k + 5]), spc = Math.pow(l, 14), s = 0.24 + 0.62 * l, fl = dd < 0.07 ? 150 : 0; // fl: the growing edge flashes white
+                emit(KP[k], KP[k + 1], KP[k + 2], 96 * s + 170 * spc + fl, 168 * s + 100 * spc + fl, 255 * s + 40 * spc + fl, KP[k + 7]);
+              }
+            }
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+            ctx.font = '700 ' + (chh * 0.98) + 'px ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            for (var r = 0; r < R; r++) for (var c = 0; c < C; c++, i++) {
+              if (zb[i] < -1e8) continue;
+              var rr = cr[i], gg = cg[i], bb = cb[i];
+              if (rr < 14 && gg < 14 && bb < 14) continue;
+              var q = (rr >> 3) << 10 | (gg >> 3) << 5 | (bb >> 3);
+              if (q !== lastQ) { ctx.fillStyle = STY[q] || (STY[q] = 'rgb(' + rr + ',' + gg + ',' + bb + ')'); lastQ = q; }
+              ctx.fillText(rnd(c * 7.13 + r * 91.7) > 0.5 ? '1' : '0', x0 + (c + 0.5) * cw, (r + 0.54) * chh);
+            }
+          }
+
+          function leave() {
+            if (exitT >= 0 || stopped) return;
+            exitT = (performance.now() + off) / 1000;
+            g.left();
+          }
+          function frame(ts) {
+            if (stopped) return;
+            raf = requestAnimationFrame(frame);
+            if (ts - last < 30) return; // about 30 frames a second, to leave the processor for loading the map
+            last = ts;
+            var t = hold ? +hold : (ts + off) / 1000;
+            if (!hold && exitT < 0 && ((ready && t >= MIN) || t >= CAP)) leave();
+            if (g.measure) g.measure(size);
+            if (nW !== W || nH !== H) { layout(); calmDone = false; }
+            if (!cv.width || !cv.height) return; // window not sized yet
+            if (calm && calmDone) return; // reduced motion: a still picture, drawn once
+            if (calm && KP) calmDone = true;
+            draw(t);
+            if (g.drawn) { var dfn = g.drawn; g.drawn = null; dfn(); }
+          }
+          if (g.measure) g.measure(size);
+          layout();
+          raf = requestAnimationFrame(frame);
+          setTimeout(function () { try { build(); } catch (e) { g.fail(); } }, 20); // built just after the first paint, while the dot shows
+          return { size: size, ready: function () { ready = true; }, leave: leave, stop: function () { stopped = true; cancelAnimationFrame(raf); } };
+        }
+
+        try {
+          var cv = el.firstChild;
+          var calm = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+          var hm = /opener-t=([\d.]+)/.exec(location.hash), hold = hm ? hm[1] : null; // #opener-t=3 freezes a frame
+          var start = Date.now(), isReady = false, skipped = false, leaving = false, api = null, drawn = false;
+          function dprNow() { return Math.min(window.devicePixelRatio || 1, 2); }
+          function skip() { skipped = true; if (api) api.leave(); }
+          function left() { // the exit has begun: fade the black away, then take the opener out
+            if (gone || leaving) return;
+            leaving = true;
+            el.className = 'out';
+            removeEventListener('pointerdown', skip, true); removeEventListener('keydown', skip, true);
+            setTimeout(remove, 1450);
+          }
+          function onPage(canvas) { // the drawing on the page itself
+            clearInterval(sizeT);
+            try { if (wk) wk.terminate(); } catch (e) {}
+            wk = null;
+            eng = engine({ cv: canvas, calm: calm, hold: hold, start: start, measure: function (set) { set(el.clientWidth, el.clientHeight, dprNow()); }, left: left, fail: remove });
+            api = eng;
+            if (isReady) eng.ready();
+            if (skipped) eng.leave();
+          }
+          function toPage() { // the worker could not do it: a fresh canvas, drawn on the page
+            if (gone || eng || leaving) return;
+            var c2 = document.createElement('canvas');
+            el.replaceChild(c2, el.firstChild);
+            onPage(c2);
+          }
+          function inWorker() { // the drawing in a background worker, so loading the map cannot make it stutter
+            var sw = el.clientWidth, sh = el.clientHeight, sd = dprNow();
+            // The worker must find the very same letters as the page (same font, same width), or the page draws instead.
+            var FONT = '700 100px ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace';
+            var mc = document.createElement('canvas').getContext('2d'); mc.font = FONT; var fw = mc.measureText('0').width;
+            if (!(fw > 0)) throw 0;
+            var src = 'var E=' + engine.toString() + ',en=null;onmessage=function(m){var d=m.data;try{if(d.cv){if(!self.requestAnimationFrame)throw 0;' +
+              'var c0=new OffscreenCanvas(8,8).getContext("2d");c0.font=d.font;if(!(Math.abs(c0.measureText("0").width-d.fw)<0.5))throw 0;' +
+              'en=E({cv:d.cv,calm:d.calm,hold:d.hold,start:d.start,W:d.W,H:d.H,dpr:d.dpr,left:function(){postMessage("left")},fail:function(){postMessage("fail")},drawn:function(){postMessage("drawn")}})}' +
+              'else if(en){if(d.size)en.size(d.W,d.H,d.dpr);if(d.ready)en.ready();if(d.leave)en.leave()}}catch(e){postMessage("cannot")}}';
+            wkUrl = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
+            wk = new Worker(wkUrl);
+            var w = wk;
+            w.onmessage = function (m) {
+              if (w !== wk) return;
+              if (m.data === 'drawn') drawn = true;
+              else if (m.data === 'left') left();
+              else if (m.data === 'fail') remove();
+              else if (m.data === 'cannot') toPage();
+            };
+            w.onerror = function () { if (w !== wk) return; if (!leaving) toPage(); };
+            var off = cv.transferControlToOffscreen();
+            w.postMessage({ cv: off, calm: calm, hold: hold, start: start, W: sw, H: sh, dpr: sd, font: FONT, fw: fw }, [off]);
+            api = { ready: function () { w.postMessage({ ready: 1 }); }, leave: function () { w.postMessage({ leave: 1 }); } };
+            function tell() { // the worker cannot see the page, so tell it when the size changes
+              if (gone || w !== wk) { removeEventListener('resize', tell); return; }
+              var a = el.clientWidth, b = el.clientHeight, c = dprNow();
+              if (a !== sw || b !== sh) { sw = a; sh = b; sd = c; w.postMessage({ size: 1, W: a, H: b, dpr: c }); }
+            }
+            addEventListener('resize', tell);
+            sizeT = setInterval(tell, 250);
+            // No picture from the worker after 2 s of the page showing (checked twice, so a message already on its way still counts): draw on the page.
+            function watch() { setTimeout(function () { if (!drawn && !gone && w === wk) setTimeout(function () { if (drawn || gone || w !== wk) return; if (document.visibilityState === 'hidden') whenShown(); else toPage(); }, 250); }, 2000); }
+            function whenShown() { var on = function () { if (document.visibilityState !== 'hidden') { document.removeEventListener('visibilitychange', on); watch(); } }; document.addEventListener('visibilitychange', on); }
+            if (document.visibilityState === 'hidden') whenShown(); else watch();
+          }
+          addEventListener('pointerdown', skip, true); addEventListener('keydown', skip, true);
+          window.__bcwOpener = { ready: function () { isReady = true; if (api) api.ready(); } };
+          var canWorker = !calm && !/opener-main/.test(location.hash) && !!window.Worker && !!window.Blob && !!window.URL && !!URL.createObjectURL && !!window.OffscreenCanvas && !!cv.transferControlToOffscreen;
+          if (canWorker) { try { inWorker(); } catch (e) { toPage(); } } else onPage(cv);
+          if (!hold) capT = setTimeout(left, 34000); // last safety net, a little after the 30 s limit in the drawing code
+        } catch (e) { remove(); }
+      })();
+    </script>
+    <div id="root"></div>
+  </body>
+</html>
